@@ -28,6 +28,9 @@ RUN <<EOF
     wget -q -O "${DEST_DIR}/${WASM_FILE}" "${URL}"
     sed -i "s#${URL}#${DEST_DIR}/${WASM_FILE}#" "${DEST_DIR}/${CONFIG_FILE}"
   done
+
+  # basic test
+  dprint --help
 EOF
 
 ENTRYPOINT ["/usr/local/bin/dprint"]

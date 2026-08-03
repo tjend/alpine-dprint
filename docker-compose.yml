@@ -1,0 +1,16 @@
+services:
+  format:
+    image: docker.io/tjend/alpine-dprint:latest
+    volumes:
+      - .:/app
+    working_dir: /app
+  lint-dockerfile:
+    image: docker.io/hadolint/hadolint:latest-alpine
+    volumes:
+      - .:/app
+    working_dir: /app
+  lint-github-actions:
+    image: docker.io/rhysd/actionlint:latest
+    volumes:
+      - ./.github:/app/.github
+    working_dir: /app

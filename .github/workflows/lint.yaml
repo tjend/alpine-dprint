@@ -1,0 +1,18 @@
+name: lint dockerfile + github actions
+on:
+  push:
+    paths:
+      - ".github/workflows/**"
+      - Dockerfile
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: git checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: copy .env
+        run: cp .env.example .env
+      - name: lint dockerfile
+        run: make lint_dockerfile
+      - name: lint github actions
+        run: make lint_github_actions
