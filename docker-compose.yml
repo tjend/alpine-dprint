@@ -14,3 +14,13 @@ services:
     volumes:
       - ./.github:/app/.github
     working_dir: /app
+  updatecli:
+    environment:
+      UPDATECLI_DISABLE_VERSION_CHECK: disable
+      # uses .env in local dev, provided by github actions
+      UPDATECLI_GITHUB_TOKEN: ${UPDATECLI_GITHUB_TOKEN}
+    image: docker.io/updatecli/updatecli:latest-slim
+    volumes:
+      - .:/app
+      - ./.tmp:/tmp/updatecli
+    working_dir: /app

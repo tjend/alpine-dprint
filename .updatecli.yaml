@@ -1,0 +1,29 @@
+name: Update dprint Version + Github Actions
+# run like:
+#   updatecli pipeline diff --config .updatecli.yaml
+#   updatecli pipeline apply --config .updatecli.yaml
+
+autodiscovery:
+  crawlers:
+    github/action:
+      digest: true
+      rootdir: ./.github/workflows/
+
+sources:
+  dprintVersion:
+    name: Get dprint's latest version from github releases
+    kind: githubRelease
+    spec:
+      owner: dprint
+      repository: dprint
+
+targets:
+  dprintVersion:
+    name: Update ARG DPRINT_VERSION in Dockerfile
+    kind: dockerfile
+    sourceid: dprintVersion
+    spec:
+      file: Dockerfile
+      instruction:
+        keyword: ARG
+        matcher: DPRINT_VERSION
